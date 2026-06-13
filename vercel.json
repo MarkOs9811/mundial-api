@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/webservice/:path*",
+      "destination": "https://aulavirtual.uarm.edu.pe/webservice/:path*"
+    },
+    {
+      "source": "/webservice-alterna/:path*",
+      "destination": "https://virtual.uarm.edu.pe/:path*"
+    }
+  ]
+}
