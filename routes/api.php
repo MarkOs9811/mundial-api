@@ -13,6 +13,7 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/predicciones', [PrediccionController::class, 'store'])
     ->middleware('throttle:5,1');
+// de prueba
 Route::get('/partidos', [PartidoController::class, 'index']);
 
 Route::put('/partidos/{id}/marcador', [PartidoController::class, 'actualizarMarcador']);
