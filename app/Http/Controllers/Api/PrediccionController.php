@@ -26,6 +26,7 @@ class PrediccionController extends Controller
 
             // Si elige TENDENCIA, exigimos que nos diga quién gana
             'tendencia_predicha' => 'required_if:tipo_voto,TENDENCIA|in:LOCAL,EMPATE,VISITA|nullable',
+            'nombre_real' => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -35,7 +36,10 @@ class PrediccionController extends Controller
         try {
             DB::beginTransaction();
 
-            $user = User::firstOrCreate(['email' => $request->correo], ['name' => explode('@', $request->correo)[0]]);
+            $user = User::firstOrCreate(
+                ['email' => $request->correo],
+                ['name' => $request->nombre_real ?? explode('@', $request->correo)[0]]
+            );
             $partido = Partido::find($request->partido_id);
 
             if (!$partido || $partido->estado !== 'Programado') {
